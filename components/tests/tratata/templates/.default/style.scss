@@ -1,0 +1,293 @@
+.build-project {
+    // --empty-rule: true;
+    .build-project-part {
+        display: table-row;
+        > * {
+            display: table-cell;
+        }
+        .build-project-part-title {
+            width: 220px;
+            padding: 0 0 10px 0;
+            font-weight: bold;
+        }
+        .build-project-part-value {
+            // --empty-rule: true;
+            input:not([type="checkbox"]) {
+                width: 150px;
+                padding: 2px 0;
+            }
+        }
+
+        &.build-project-name {
+            // --empty-rule: true;
+            .build-project-name-title {
+                // --empty-rule: true;
+            }
+            .build-project-name-value {
+                // --empty-rule: true;
+                [name="name"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-description {
+            margin: 0 0 10px 0;
+            display: block;
+            .build-project-description-title {
+                display: inline-block;
+            }
+            .build-project-description-value {
+                display: block;
+                height: 40px;
+                [name="description"] {
+                    width: 350px;
+                    margin: 0 5px;
+                    resize: none;
+                }
+            }
+        }
+        &.build-project-period {
+            // --empty-rule: true;
+            .build-project-period-title {
+                // --empty-rule: true;
+            }
+            .build-project-period-value {
+                // --empty-rule: true;
+                [name="period-start"] {
+                    // --empty-rule: true;
+                }
+                [name="period-finish"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-floor-count {
+            // --empty-rule: true;
+            .build-project-floor-count-title {
+                // --empty-rule: true;
+            }
+            .build-project-floor-count-value {
+                // --empty-rule: true;
+                [name="floor-count"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-apartment-count {
+            // --empty-rule: true;
+            .build-project-apartment-count-title {
+                // --empty-rule: true;
+            }
+            .build-project-apartment-count-value {
+                // --empty-rule: true;
+                [name="apartment-count"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-entrance-count {
+            // --empty-rule: true;
+            .build-project-entrance-count-title {
+                // --empty-rule: true;
+            }
+            .build-project-entrance-count-value {
+                // --empty-rule: true;
+                [name="entrance-count"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-entrance-parking-exists {
+            // --empty-rule: true;
+            .build-project-entrance-parking-exists-title {
+                // --empty-rule: true;
+            }
+            .build-project-entrance-parking-exists-value {
+                // --empty-rule: true;
+                [name="entrance-parking-exists"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &.build-project-entrance-elevator-exists {
+            // --empty-rule: true;
+            .build-project-entrance-elevator-exists-title {
+                // --empty-rule: true;
+            }
+            .build-project-entrance-elevator-exists-value {
+                // --empty-rule: true;
+                [name="entrance-elevator-exists"] {
+                    // --empty-rule: true;
+                }
+            }
+        }
+    }
+
+    .build-project-entrance-elevator-list {
+        // --empty-rule: true;
+        &-head {
+            padding: 2px;
+            display: inline-block;
+            &-title {
+                font-weight: bold;
+            }
+            &-button {
+                cursor: pointer;
+                color: gray;
+                &.build-project-entrance-elevator-list-head-hide-button {
+                    // --empty-rule: true;
+                }
+                &.build-project-entrance-elevator-list-head-show-button {
+                    // --empty-rule: true;
+                }
+            }
+        }
+        &-body {
+            // --empty-rule: true;
+            .build-project-entrance-unit {
+                position: relative;
+                width: 290px;
+                &-delete{
+                    // --empty-rule: true;
+                    &:after {
+                        content: "\2715";
+                        display: inline-block;
+                        position: absolute;
+                        right: -15px;
+                        cursor: pointer;
+                    }
+                }
+                &-parameter {
+                    display: table;
+                    &-title {
+                        width: 130px;
+                        color: #2b2626;
+                        text-align: right;
+                    }
+                    &-value {
+                        padding-left: 5px;
+                        [type="text"] {
+                            width: 150px;
+                            padding: 2px 0;
+                        }
+                        [type="checkbox"] {
+                            // --empty-rule: true;
+                        }
+                    }
+                    > * {
+                        display: table-cell;
+                    }
+                }
+
+                &-name {
+                    // --empty-rule: true;
+                    &-title {
+                        // --empty-rule: true;
+                    }
+                    &-value {
+                        [type="text"] {
+                            // --empty-rule: true;
+                        }
+                    }
+                    > * {
+                        // --empty-rule: true;
+                    }
+                    ~ * {
+                        margin-left: 10px;
+                    }
+                }
+                &-parking-exists {
+                    // --empty-rule: true;
+                    &-title {
+                        // --empty-rule: true;
+                    }
+                    &-value {
+                        // --empty-rule: true;
+                        [type="checkbox"] {
+                            // --empty-rule: true;
+                        }
+                    }
+                    > * {
+                        // --empty-rule: true;
+                    }
+                }
+                &-elevator-exists {
+                    // --empty-rule: true;
+                    &-title {
+                        // --empty-rule: true;
+                    }
+                    &-value {
+                        // --empty-rule: true;
+                        [type="checkbox"] {
+                            // --empty-rule: true;
+                        }
+                    }
+                    > * {
+                        // --empty-rule: true;
+                    }
+                }
+                + * {
+                    margin-top: 10px;
+                }
+            }
+        }
+        &-add {
+            margin: 10px 0 0 0;
+        }
+        &.--is-opened {
+            .build-project-entrance-elevator-list-head {
+                // --empty-rule: true;
+                &-title {
+                    // --empty-rule: true;
+                }
+                &-button {
+                    // --empty-rule: true;
+                    &.build-project-entrance-elevator-list-head-hide-button {
+                        // --empty-rule: true;
+                    }
+                    &.build-project-entrance-elevator-list-head-show-button {
+                        display: none;
+                    }
+                }
+            }
+        }
+        &:not(.--is-opened) {
+            .build-project-entrance-elevator-list-head {
+                // --empty-rule: true;
+                &-title {
+                    // --empty-rule: true;
+                }
+                &-button {
+                    // --empty-rule: true;
+                    &.build-project-entrance-elevator-list-head-hide-button {
+                        display: none;
+                    }
+                    &.build-project-entrance-elevator-list-head-show-button {
+                        // --empty-rule: true;
+                    }
+                }
+            }
+            .build-project-entrance-elevator-list-body {
+                display: none;
+            }
+            .build-project-entrance-elevator-list-add {
+                display: none;
+            }
+        }
+    }
+    .build-project-buttons {
+        margin-top: 20px;
+        width: 530px;
+        text-align: right;
+        .build-project-button {
+            // --empty-rule: true;
+            &.build-project-add-button {
+                // --empty-rule: true;
+            }
+        }
+    }
+}
+
+tratata-template {
+    display: none !important;
+}

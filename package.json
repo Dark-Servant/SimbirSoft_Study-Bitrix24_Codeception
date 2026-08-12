@@ -1,0 +1,21 @@
+{
+  "name": "heroes.dvorfs",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "watch-component-scss": "node npm_scripts/watch-component-scss.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "chokidar": "^5.0.0",
+    "sass": "^1.100.0"
+  },
+  "dependencies": {
+    "selenium-standalone": "^10.0.2"
+  }
+}

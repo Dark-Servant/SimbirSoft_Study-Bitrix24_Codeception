@@ -1,0 +1,14 @@
+/*
+!/.gitignore
+!/.*.php
+!/*.json
+!/*.lock*
+!/*.md
+!/codeception.yml
+!/components/
+!/npm_scripts/
+!/public/
+!/routes/
+!/systemd/
+!/tests/
+!/php_interface/

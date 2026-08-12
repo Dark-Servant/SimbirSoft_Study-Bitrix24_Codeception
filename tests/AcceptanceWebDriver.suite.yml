@@ -1,0 +1,122 @@
+# ******* УСТАНОВКА
+#
+# Для работы WebDriver нужно согласно документации нужно выполнить следующее
+#       npm install selenium-standalone
+#
+# если не глобально, а для проекта, то лучше настроить для запуска как команду
+#       alias selenium-standalone='/home/bitrix/www/local/node_modules/.bin/selenium-standalone'
+# 
+# Далее можно (НО СТОИТ ЛИ СЕЙЧАС?) установить согласно документации
+#      selenium-standalone install (тут потребуется java) 
+#
+# Но сначала лучше проверить и поставить, если не установлен, google-chrome. Поэтому стоит проверить
+#       which google-chrome
+#
+# Если выдаст что-то типа
+#       /usr/bin/which: no google-chrome in ...
+#
+# то стоит установить google-chrome под пользователем root
+#       wget https://dl.google.com/linux/direct/google-chrome-stable_current_x86_64.rpm
+#       yum localinstall -y google-chrome-stable_current_x86_64.rpm
+#
+# вместо localinstall можно и install
+#
+# Теперь сравним версии
+#       google-chrome --version
+#
+# и из папки local (или папки с node_modules)
+#       node_modules/selenium-standalone/.selenium/chromedriver/latest-linux/chromedriver --version
+#
+# если ранее все таки была запущена команда
+#       selenium-standalone install
+#
+# В случае, если ранее не была запущена, или выведенные версии разные, то установим
+#       npx selenium-standalone install --drivers.chrome.version=<ВЕРСИЯ, ЧТО ВЫДАЛ google-chrome --version>
+# или
+#       selenium-standalone install --drivers.chrome.version=<ВЕРСИЯ, ЧТО ВЫДАЛ google-chrome --version>
+#
+# Теперь в папке
+#       node_modules/selenium-standalone/.selenium/chromedriver
+# как минимум есть папка
+#       latest-linux
+# 
+# Но, если
+#       selenium-standalone install
+#
+# был запущен раньше проверки и/или установки google-chrome, и версии оказались разными, то будет еще папка
+#       <ВЕРСИЯ, ЧТО ВЫДАЛ google-chrome --version>
+#
+# Тогда
+#       cd node_modules/selenium-standalone/.selenium/chromedriver
+#       mv latest-linux <ВЕРСИЯ, ЧТО ВЫВОДИЛО ./latest-linux/chromedriver --version> ; или просто удалить
+#       ln -s `pwd`/<ВЕРСИЯ, ЧТО ВЫДАЛ google-chrome --version> latest-linux
+#
+# ******* ЗАПУСК
+#
+# Для работы WebDriver необходимо запустить selenium-standalone
+#       selenium-standalone start
+#
+# Только это блокирует консоль, а не уходит на фон. Запуск фоном по nohup не работает, это точно как минимум,
+# когда, например, selenium-standalone это alias. Поэтому запуск должен быть либо в отдельном контейнере (Docker),
+# либо как systemd
+#
+#      1. Создан ../local/systemd/selenium-standalone.service
+#          [Unit]
+#          Description=Selenium Standalone Server
+#          After=network.target
+#
+#          [Service]
+#          Type=simple
+#          User=bitrix
+#          WorkingDirectory=/home/bitrix/www
+#
+#          ExecStart=/home/bitrix/www/local/node_modules/.bin/selenium-standalone start
+#          # ExecStop=...
+#
+#          Restart=always
+#          RestartSec=10
+#
+#          # StandardOutput=journal
+#          # StandardError=journal
+#          # TimeoutSec=infinity
+#          # TimeoutStopSec=30
+#
+#          [Install]
+#          WantedBy=multi-user.target
+# 
+#      2. Под пользователем root из папки ../local выполнить
+#          ln -s `pwd`/systemd/selenium-standalone.service /etc/systemd/system/
+#          chmod 644 `pwd`/systemd/selenium-standalone.service
+#          systemctl daemon-reload
+#          systemctl enable selenium-standalone
+#
+# Теперь запуск selenium-standalone
+#          systemctl start selenium-standalone
+actor: AcceptanceTester
+
+modules:
+    enabled:
+        - WebDriver:
+            url: http://localhost
+            browser: chrome
+            capabilities:
+                "goog:chromeOptions":
+                    args:
+                        - "--headless=new"
+
+                        # БЕСПОЛЕЗНО! должно было помочь при вводе даты в input[type="date"] согласно
+                        # формату ГГГГ-ММ-ДД, но WebDriver никак не использует настройки по языку, язык
+                        # всегда был en-US
+                        - "--lang=ru"
+                        - "--lang=ru-RU"
+
+                        - "--no-sandbox"
+                        - "--disable-dev-shm-usage"
+                        - "--disable-gpu"
+            prefs:
+                # никак не помогает для установки языка в Chrome, чтобы удонее было вводить дату в input[type="date"]
+                intl.accept_languages: "ru-RU,ru"
+step_decorators:
+    - Codeception\Step\ConditionalAssertion
+    - Codeception\Step\TryTo
+    - Codeception\Step\Retry

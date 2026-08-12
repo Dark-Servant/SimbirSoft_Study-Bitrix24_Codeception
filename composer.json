@@ -1,0 +1,19 @@
+{
+    "name": "heroes/dvorfs",
+    "autoload": {
+        "psr-4": {
+            "Heroes\\Dvorfs\\": "php_interface/classes/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Konstantin Beloglazov"
+        }
+    ],
+    "require-dev": {
+        "codeception/codeception": "5.3",
+        "codeception/module-phpbrowser": "*",
+        "codeception/module-asserts": "*",
+        "codeception/module-webdriver": "^4.0"
+    }
+}

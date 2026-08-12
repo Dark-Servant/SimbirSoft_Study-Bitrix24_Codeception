@@ -1,0 +1,22 @@
+[Unit]
+Description=Selenium Standalone Server
+After=network.target
+
+[Service]
+Type=simple
+User=bitrix
+WorkingDirectory=/home/bitrix/www
+
+ExecStart=/home/bitrix/www/local/node_modules/.bin/selenium-standalone start
+# ExecStop=...
+
+Restart=always
+RestartSec=10
+
+# StandardOutput=journal
+# StandardError=journal
+# TimeoutSec=infinity
+# TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
